@@ -591,8 +591,7 @@ const CHEMISTRY_DATA = {
         C: "Alcohol.",
         D: "Amine."
       },
-      correct: "C",
-      explanation: "Trên phổ hồng ngoại của chất X có một tín hiệu hấp thụ rất mạnh và chân rộng ở vùng $3200 - 3600\\text{ cm}^{-1}$ đặc trưng cho dao động hóa trị của liên kết $\\text{O}-\\text{H}$ của alcohol (nhóm chức Alcohol)."
+      correct: "B",
     },
     {
       id: 45,
@@ -699,8 +698,7 @@ const CHEMISTRY_DATA = {
         },
         d: {
           text: "Liên kết cho – nhận N→O kém bền.",
-          correct: false,
-          explanation: "Liên kết cho - nhận trong phân tử nitric acid có độ dài và năng lượng tương đương liên kết cộng hóa trị bình thường, không phải kém bền."
+          correct: true,
         }
       }
     },
@@ -882,12 +880,12 @@ const CHEMISTRY_DATA = {
         },
         b: {
           text: "Hợp chất X có chứa nhóm chức ether.",
-          correct: true,
+          correct: false,
           explanation: "Trong cấu trúc có chứa liên kết ether C-O-C tạo cầu trong phân tử."
         },
         c: {
           text: "Hợp chất X có chứa nhóm chức ketone.",
-          correct: false,
+          correct: true,
           explanation: "Hợp chất X không có nhóm carbonyl C=O của ketone."
         },
         d: {
@@ -910,7 +908,7 @@ const CHEMISTRY_DATA = {
         },
         b: {
           text: "Prolin có chứa một nhóm chức ancol.",
-          correct: false,
+          correct: true,
           explanation: "Nhóm -OH nằm trong nhóm carboxyl -COOH, không phải nhóm chức ancol (alcohol)."
         },
         c: {
@@ -1020,10 +1018,10 @@ const CHEMISTRY_DATA = {
       topic: "Đọc phổ hồng ngoại (IR)",
       image: "assets/chem_img_8.jpeg",
       question: "Cho phổ hồng ngoại như hình bên dưới. Số sóng hấp thụ đặc trưng của nhóm –OH trên phổ hồng ngoại trên là bao nhiêu?",
-      answer: "3350",
-      acceptable: ["3350", "3340", "3360", "khoảng 3350"],
+      answer: "3337",
+      acceptable: ["3337", "3340", "3330", "3335", "khoảng 3337"],
       unit: "cm⁻¹",
-      explanation: "Trên phổ hồng ngoại, pic tù, rộng và mạnh ở vùng $3300 - 3400\\text{ cm}^{-1}$ (cực đại khoảng $3350\\text{ cm}^{-1}$) là tín hiệu đặc trưng cho dao động hóa trị của liên kết $\\text{O}-\\text{H}$ alcohol."
+      explanation: "Trên phổ hồng ngoại, pic tù, rộng và mạnh ở vùng $3300 - 3400\\text{ cm}^{-1}$ (cực đại tại $3337\\text{ cm}^{-1}$) là tín hiệu đặc trưng cho dao động hóa trị của liên kết $\\text{O}-\\text{H}$ alcohol."
     },
     {
       id: 9,
