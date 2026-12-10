@@ -56,6 +56,9 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
+    html.dark {
+      color-scheme: dark;
+    }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     }
@@ -100,7 +103,7 @@
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- HEADER -->
-  <header class="bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-xs backdrop-blur-md transition-colors duration-200">
+  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-30 shadow-md text-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       
       <!-- Brand & Title -->
@@ -110,24 +113,32 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 id="headerTitle" class="text-lg md:text-xl font-bold text-slate-900 dark:text-white tracking-tight">Ôn Tập Vật Lí 11 - HKI</h1>
-            <span id="headerBadge" class="hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 rounded-md border border-indigo-200 dark:border-indigo-800">
+            <h1 id="headerTitle" class="text-lg md:text-xl font-bold text-white tracking-tight">Ôn Tập Vật Lí 11 - HKI</h1>
+            <span id="headerBadge" class="hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold bg-indigo-950 text-indigo-300 rounded-md border border-indigo-800">
               Chuẩn GDPT 2018
             </span>
           </div>
-          <p id="headerSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Đề cương ôn tập toàn diện: Dao động & Sóng cơ (84 câu hỏi kèm lời giải chi tiết)</p>
+          <p id="headerSubtitle" class="text-xs text-slate-400">Đề cương ôn tập toàn diện: Dao động & Sóng cơ (84 câu hỏi kèm lời giải chi tiết)</p>
         </div>
       </div>
 
       <!-- Mode Selector, Theme Toggle & Controls -->
       <div class="flex items-center gap-2.5 flex-wrap">
+        
+        <!-- User Account / Profile Switcher -->
+        <button id="accountBtn" type="button" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-750 text-white px-3 py-1.5 rounded-xl border border-slate-700 text-xs md:text-sm font-semibold transition shadow-xs cursor-pointer" title="Quản lý học viên & Lịch sử học tập">
+          <span id="activeUserAvatar" class="text-base">🎓</span>
+          <span id="activeUserName" class="max-w-[100px] sm:max-w-[130px] truncate">Học viên 1</span>
+          <i class="fas fa-chevron-down text-[10px] text-slate-400"></i>
+        </button>
+
         <!-- Subject Switcher Dropdown -->
-        <div class="flex items-center bg-indigo-50/80 dark:bg-slate-800/90 p-1 pl-2.5 pr-1.5 rounded-2xl border border-indigo-200/80 dark:border-slate-700 shadow-2xs">
-          <label for="subjectSelect" class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mr-1.5 flex items-center gap-1 select-none">
+        <div class="flex items-center bg-slate-800 p-1 pl-2.5 pr-1.5 rounded-2xl border border-slate-700 shadow-2xs">
+          <label for="subjectSelect" class="text-xs font-bold text-indigo-300 mr-1.5 flex items-center gap-1 select-none">
             <i class="fas fa-book-bookmark text-xs"></i>
             <span class="hidden sm:inline">Môn:</span>
           </label>
-          <select id="subjectSelect" class="bg-white dark:bg-slate-900 text-xs md:text-sm font-bold text-slate-800 dark:text-slate-100 py-1.5 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-xs">
+          <select id="subjectSelect" class="bg-slate-900 text-xs md:text-sm font-bold text-slate-100 py-1.5 px-2.5 rounded-xl border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-xs">
             <option value="vatly">Vật Lí 11</option>
             <option value="hoahoc">Hóa Học 11</option>
             <option value="lichsu">Lịch Sử 11</option>
@@ -136,21 +147,21 @@
         </div>
 
         <!-- Mode Switcher -->
-        <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <div class="flex items-center bg-slate-800 p-1 rounded-2xl border border-slate-700">
           <button id="modePracticeBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5">
             <i class="fas fa-book-open"></i>
             <span>Luyện tập</span>
           </button>
-          <button id="modeExamBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition bg-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5">
+          <button id="modeExamBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs md:text-sm font-semibold transition bg-transparent text-slate-300 hover:bg-slate-700 flex items-center gap-1.5">
             <i class="fas fa-stopwatch"></i>
             <span>Thi thử</span>
           </button>
         </div>
 
         <!-- Timer Box (Hidden in practice mode) -->
-        <div id="timerBox" class="hidden items-center gap-2 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 px-3 py-1 rounded-xl">
-          <i class="fas fa-clock text-rose-500 text-sm"></i>
-          <span id="timerDisplay" class="font-mono text-base font-bold text-rose-700 dark:text-rose-400">50:00</span>
+        <div id="timerBox" class="hidden items-center gap-2 bg-rose-950/70 border border-rose-800 px-3 py-1 rounded-xl">
+          <i class="fas fa-clock text-rose-400 text-sm"></i>
+          <span id="timerDisplay" class="font-mono text-base font-bold text-rose-400">50:00</span>
         </div>
 
         <!-- Submit Exam Button -->
@@ -159,13 +170,13 @@
         </button>
 
         <!-- Dark Mode Toggle Button -->
-        <button id="themeToggleBtn" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-amber-400 transition" title="Chuyển chế độ Sáng / Tối">
+        <button id="themeToggleBtn" type="button" class="p-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-amber-400 transition" title="Chuyển chế độ Sáng / Tối">
           <i class="fas fa-moon dark:hidden"></i>
           <i class="fas fa-sun hidden dark:inline"></i>
         </button>
 
         <!-- Reset Button -->
-        <button id="resetBtn" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" title="Làm lại từ đầu">
+        <button id="resetBtn" type="button" class="p-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition" title="Làm lại môn hiện tại">
           <i class="fas fa-rotate-left"></i>
         </button>
       </div>
@@ -439,15 +450,153 @@
     </div>
   </div>
 
+  <!-- ACCOUNT & HISTORY MODAL -->
+  <div id="accountModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 transform transition-all animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shadow-md">
+            <i class="fas fa-users-gear"></i>
+          </div>
+          <div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white">Tài Khoản & Lịch Sử Học Tập</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lưu trữ tiến độ, bảng điểm & câu hỏi riêng cho từng học viên</p>
+          </div>
+        </div>
+        <button id="closeAccountModalBtn" type="button" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center transition cursor-pointer">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl my-4 flex-shrink-0 text-xs md:text-sm font-semibold">
+        <button type="button" class="account-tab-btn flex-1 py-2 px-3 rounded-xl transition bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer" data-tab="users">
+          <i class="fas fa-user-graduate"></i>
+          <span>Học viên</span>
+        </button>
+        <button type="button" class="account-tab-btn flex-1 py-2 px-3 rounded-xl transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center gap-1.5 cursor-pointer" data-tab="history">
+          <i class="fas fa-clock-rotate-left"></i>
+          <span>Lịch sử thi</span>
+        </button>
+        <button type="button" class="account-tab-btn flex-1 py-2 px-3 rounded-xl transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center gap-1.5 cursor-pointer" data-tab="sync">
+          <i class="fas fa-cloud-arrow-down"></i>
+          <span>Sao lưu & Chuyển máy</span>
+        </button>
+      </div>
+
+      <!-- Tab Content Area (Scrollable) -->
+      <div class="overflow-y-auto flex-1 pr-1 custom-scrollbar space-y-4">
+        
+      
+        <!-- TAB 2: HISTORY -->
+        <div id="tabContentHistory" class="hidden space-y-4">
+          
+          <!-- Summary Metrics Cards Across 3 Subjects -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs"><i class="fas fa-atom"></i></span>
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Vật Lí 11</span>
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Tiến độ: <strong id="histPhysProgress" class="text-slate-800 dark:text-slate-200">0/84 câu</strong></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Điểm cao nhất: <strong id="histPhysBest" class="text-indigo-600 dark:text-indigo-400">--</strong></div>
+            </div>
+
+            <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs"><i class="fas fa-flask"></i></span>
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Hóa Học 11</span>
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Tiến độ: <strong id="histChemProgress" class="text-slate-800 dark:text-slate-200">0/70 câu</strong></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Điểm cao nhất: <strong id="histChemBest" class="text-emerald-600 dark:text-emerald-400">--</strong></div>
+            </div>
+
+            <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-6 h-6 rounded-lg bg-amber-600 text-white flex items-center justify-center text-xs"><i class="fas fa-landmark"></i></span>
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Lịch Sử 11</span>
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Tiến độ: <strong id="histHistProgress" class="text-slate-800 dark:text-slate-200">0/76 câu</strong></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Điểm cao nhất: <strong id="histHistBest" class="text-amber-600 dark:text-amber-400">--</strong></div>
+            </div>
+
+            <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-6 h-6 rounded-lg bg-rose-600 text-white flex items-center justify-center text-xs"><i class="fas fa-square-root-variable"></i></span>
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Toán 11</span>
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Tiến độ: <strong id="histMathProgress" class="text-slate-800 dark:text-slate-200">0/66 câu</strong></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Điểm cao nhất: <strong id="histMathBest" class="text-rose-600 dark:text-rose-400">--</strong></div>
+            </div>
+          </div>
+
+          <!-- History Table -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <i class="fas fa-list-check text-indigo-500"></i> Nhật ký nộp bài thi thử
+              </h4>
+              <button id="clearHistoryBtn" type="button" class="text-[11px] text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">
+                Xóa lịch sử thi
+              </button>
+            </div>
+            <div id="historyLogsContainer" class="space-y-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TAB 3: SYNC / BACKUP -->
+        <div id="tabContentSync" class="hidden space-y-4">
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
+                <i class="fas fa-download text-indigo-600 dark:text-indigo-400"></i> Xuất dữ liệu học tập (Sao lưu file)
+              </h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                Tải xuống toàn bộ tài khoản, lịch sử làm bài, danh sách câu sai và điểm số thành file JSON để lưu trữ hoặc chuyển sang máy khác.
+              </p>
+            </div>
+            <button type="button" id="exportDataBtn" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition flex items-center gap-2 shadow-sm cursor-pointer">
+              <i class="fas fa-file-export"></i> Tải file sao lưu (.json)
+            </button>
+          </div>
+
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
+                <i class="fas fa-upload text-emerald-600 dark:text-emerald-400"></i> Khôi phục dữ liệu từ file
+              </h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                Nhập file JSON đã sao lưu từ máy tính hoặc điện thoại khác để tiếp tục học tập mà không bị mất dữ liệu.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="file" id="importFileInput" accept=".json" class="text-xs text-slate-500 dark:text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-200 dark:file:bg-slate-700 file:text-slate-800 dark:file:text-slate-100 hover:file:bg-slate-300 cursor-pointer" />
+              <button type="button" id="importDataBtn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold transition flex items-center gap-2 shadow-sm cursor-pointer">
+                <i class="fas fa-file-import"></i> Nạp dữ liệu
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 mt-8 transition-colors">
     <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400">
-      Solmics Student Portal • Nền tảng ôn tập kiến thức & luyện thi THPT Học kì I (Vật lí, Hóa học, Lịch sử) • Tự động tính điểm, lưu tiến độ & giải thích chi tiết.
+      Solmics Student Portal • Nền tảng ôn tập kiến thức & luyện thi THPT Học kì I (Vật lí, Hóa học, Lịch sử, Toán) • Tự động tính điểm, lưu tiến độ & giải thích chi tiết.
     </div>
   </footer>
 
   <!-- Scripts -->
- <script src="questionsData.js?v=2"></script>
+  <script src="questionsData.js?v=2"></script>
   <script src="chemistryData.js?v=2"></script>
   <script src="historyData.js?v=2"></script>
   <script src="mathData.js?v=2"></script>
