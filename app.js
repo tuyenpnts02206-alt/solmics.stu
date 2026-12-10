@@ -13,6 +13,9 @@
     if (key === 'lichsu' && typeof window !== 'undefined' && window.HISTORY_DATA) {
       return window.HISTORY_DATA;
     }
+    if (key === 'toan' && typeof window !== 'undefined' && window.MATH_DATA) {
+      return window.MATH_DATA;
+    }
     if (typeof window !== 'undefined') {
       if (window.PHYSICS_DATA) return window.PHYSICS_DATA;
       if (window.questionsData) return window.questionsData;
@@ -1051,6 +1054,8 @@
         iconContainer.className = 'w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center text-xl shadow-md transition-all';
       } else if (state.currentSubject === 'lichsu') {
         iconContainer.className = 'w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-orange-500 text-white flex items-center justify-center text-xl shadow-md transition-all';
+      } else if (state.currentSubject === 'toan') {
+        iconContainer.className = 'w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-600 to-pink-500 text-white flex items-center justify-center text-xl shadow-md transition-all';
       } else {
         iconContainer.className = 'w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white flex items-center justify-center text-xl shadow-md transition-all';
       }
