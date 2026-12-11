@@ -104,26 +104,27 @@
 
   <!-- HEADER -->
   <header class="bg-slate-900 border-b border-slate-800 shadow-md text-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap xl:flex-nowrap items-center justify-between gap-3">
       
       <!-- Brand & Title -->
-      <div class="flex items-center gap-3">
-        <div id="subjectIconContainer" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white flex items-center justify-center text-xl shadow-md transition-all">
+      <div class="flex items-center gap-3 min-w-0 flex-1">
+        <div id="subjectIconContainer" class="w-10 h-10 flex-shrink-0 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white flex items-center justify-center text-xl shadow-md transition-all">
           <i id="subjectIcon" class="fas fa-atom"></i>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 id="headerTitle" class="text-lg md:text-xl font-bold text-white tracking-tight">Ôn Tập Vật Lí 11 - HKI</h1>
-            <span id="headerBadge" class="hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold bg-indigo-950 text-indigo-300 rounded-md border border-indigo-800">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="headerTitle" class="text-lg md:text-xl font-bold text-white tracking-tight truncate">Ôn Tập Vật Lí 11 - HKI</h1>
+            <span id="headerBadge" class="hidden sm:inline-flex flex-shrink-0 px-2 py-0.5 text-[11px] font-semibold bg-indigo-950 text-indigo-300 rounded-md border border-indigo-800">
               Chuẩn GDPT 2018
             </span>
           </div>
-          <p id="headerSubtitle" class="text-xs text-slate-400">Đề cương ôn tập toàn diện: Dao động & Sóng cơ (84 câu hỏi kèm lời giải chi tiết)</p>
+          <p id="headerSubtitle" class="text-xs text-slate-400 truncate">Đề cương ôn tập toàn diện: Dao động & Sóng cơ (84 câu hỏi kèm lời giải chi tiết)</p>
         </div>
       </div>
 
       <!-- Mode Selector, Theme Toggle & Controls -->
-      <div class="flex items-center gap-2.5 flex-wrap">
+      <div class="flex items-center gap-2.5 flex-wrap flex-shrink-0">
+        
         <!-- Subject Switcher Dropdown -->
         <div class="flex items-center bg-slate-800 p-1 pl-2.5 pr-1.5 rounded-2xl border border-slate-700 shadow-2xs">
           <label for="subjectSelect" class="text-xs font-bold text-indigo-300 mr-1.5 flex items-center gap-1 select-none">
@@ -135,6 +136,8 @@
             <option value="hoahoc">Hóa Học 11</option>
             <option value="lichsu">Lịch Sử 11</option>
             <option value="toan">Toán 11</option>
+            <option value="diali">Địa Lí 11</option>
+            <option value="tinhoc">Tin Học 11</option>
           </select>
         </div>
 
@@ -583,15 +586,17 @@
   <!-- FOOTER -->
   <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 mt-8 transition-colors">
     <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400">
-      Solmics Student Portal • Nền tảng ôn tập kiến thức & luyện thi THPT Học kì I (Vật lí, Hóa học, Lịch sử, Toán) • Tự động tính điểm, lưu tiến độ & giải thích chi tiết.
+      Solmics Student Portal • Nền tảng ôn tập kiến thức & luyện thi THPT Học kì I (Vật lí, Hóa học, Lịch sử, Toán, Địa lí, Tin học) • Tự động tính điểm, lưu tiến độ & giải thích chi tiết.
     </div>
   </footer>
 
   <!-- Scripts -->
   <script src="questionsData.js?v=2"></script>
   <script src="chemistryData.js?v=2"></script>
-  <script src="historyData.js?v=2"></script>
+  <script src="historyData.js?v=3"></script>
   <script src="mathData.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="geographyData.js?v=3"></script>
+  <script src="informationtechnology.js?v=1"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
