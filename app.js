@@ -16,6 +16,12 @@
     if (key === 'toan' && typeof window !== 'undefined' && window.MATH_DATA) {
       return window.MATH_DATA;
     }
+    if (key === 'diali' && typeof window !== 'undefined' && window.GEOGRAPHY_DATA) {
+      return window.GEOGRAPHY_DATA;
+    }
+    if (key === 'tinhoc' && typeof window !== 'undefined' && window.IT_DATA) {
+      return window.IT_DATA;
+    }
     if (typeof window !== 'undefined') {
       if (window.PHYSICS_DATA) return window.PHYSICS_DATA;
       if (window.questionsData) return window.questionsData;
@@ -1046,7 +1052,9 @@
     if (headerBadge && meta.badge) headerBadge.textContent = meta.badge;
 
     const subjectIcon = document.getElementById('subjectIcon');
-    if (subjectIcon && meta.icon) subjectIcon.className = meta.icon;
+    if (subjectIcon && meta.icon) {
+      subjectIcon.className = /^fa[srbl]\s/.test(meta.icon) ? meta.icon : `fas ${meta.icon}`;
+    }
 
     const iconContainer = document.getElementById('subjectIconContainer');
     if (iconContainer) {
@@ -1056,6 +1064,10 @@
         iconContainer.className = 'w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-orange-500 text-white flex items-center justify-center text-xl shadow-md transition-all';
       } else if (state.currentSubject === 'toan') {
         iconContainer.className = 'w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-600 to-pink-500 text-white flex items-center justify-center text-xl shadow-md transition-all';
+      } else if (state.currentSubject === 'diali') {
+        iconContainer.className = 'w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 to-teal-500 text-white flex items-center justify-center text-xl shadow-md transition-all';
+      } else if (state.currentSubject === 'tinhoc') {
+        iconContainer.className = 'w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-blue-500 text-white flex items-center justify-center text-xl shadow-md transition-all';
       } else {
         iconContainer.className = 'w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white flex items-center justify-center text-xl shadow-md transition-all';
       }
